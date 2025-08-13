@@ -3656,7 +3656,9 @@ void orangepi_pwm_set_act(int pin, int act_cys)
 
 			if ((unsigned int)act_cys > arr) {
 				fprintf (stderr, "gpio: CCR should be less than or equal to ARR (%d)\n",arr) ;
-				exit(1);
+				// exit(1);
+				orangepi_set_gpio_mode(pin, PWM_OUTPUT);
+				return;
 			}
 
 			//enable conlock
